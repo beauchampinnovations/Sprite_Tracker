@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortnite Sprites Checklist</title>
+    <style>
+    @import url('https://fonts.cdnfonts.com/css/gemunu-libre');
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Gemunu Libre Medium", Roboto, Helvetica, Arial, sans-serif; font-size: 1.25em;
+            background-color: #f4f4f9;
+            color: #333;
+            width: max-content;
+            min-width: 680px;
+            box-sizing: border-box;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #111;
+            margin-bottom: 5px;
+        }
+        .chaptertitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 16px;
+            font-size: 0.85em;
+        }
+
+        /* Profile Management Bar */
+        .profile-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 0 auto 16px auto;
+            max-width: 850px;
+        }
+        .profile-panel select,
+        .profile-panel input {
+            padding: 7px 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-family: inherit;
+        }
+        .profile-panel input[type="password"] {
+            width: 110px;
+            letter-spacing: 2px;
+        }
+        .profile-btn {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: background-color 0.2s ease;
+        }
+        .profile-btn:hover { background-color: #004494; }
+        .profile-btn.secondary { background-color: #6c757d; }
+        .profile-btn.secondary:hover { background-color: #5a6268; }
+        .profile-status {
+            width: 100%;
+            text-align: center;
+            font-size: 0.8em;
+            margin-top: 4px;
+            min-height: 1.2em;
+        }
+        .status-error { color: #dc3545; font-weight: bold; }
+        .status-success { color: #28a745; font-weight: bold; }
+        .status-info { color: #555; }
+
+        /* Season / Origin Filter Bar */
+        .season-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto 14px auto;
+            max-width: 950px;
+        }
+        .season-btn {
+            background-color: #e9ecef;
+            color: #333;
+            border: 1px solid #ced4da;
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .season-btn:hover {
+            background-color: #dde2e6;
+            border-color: #adb5bd;
+        }
+        .season-btn.season-active {
+            background-color: #0056b3;
+            color: #ffffff;
+            border-color: #004494;
+            box-shadow: 0 2px 6px rgba(0, 86, 179, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .sort-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.75em;
+            transition: background-color 0.2s ease;
+        }
+        .sort-btn:hover { background-color: #5a6268; }
+        .sort-btn.sort-active { background-color: #17a2b8; }
+        .sort-btn.sort-active:hover { background-color: #138496; }
+        
+        table {
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 20px;
+        }
+        thead tr {
+            box-shadow: none !important;
+        }
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 5px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        th {
+            background-color: #0056b3;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+            text-shadow: 
+                -1px -1px 2px rgba(0,0,0,0.5), 
+                1px -1px 2px rgba(0,0,0,0.5), 
+                -1px 1px 2px rgba(0,0,0,0.5), 
+                1px 1px 2px rgba(0,0,0,0.5), 
+                0 0 4px rgba(0,0,0,0.8);
+        }
+        
+        /* Default Header & Rarity-Specific Default Cell Backgrounds */
+        th.th-default { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), #46165d; 
+        }
+        tr.rarity-row-Rare td.col-default:not(.na-cell):not(.empty-cell) {
+            background: linear-gradient(180deg, #104273 0, transparent 100%), #111;
+            border: 1px solid #104273;
+        }
+        tr.rarity-row-Epic td.col-default:not(.na-cell):not(.empty-cell) {
+            background: linear-gradient(180deg, #4d1566 0, transparent 100%), #111;
+            border: 1px solid #4d1566;
+        }
+        tr.rarity-row-Legendary td.col-default:not(.na-cell):not(.empty-cell) {
+            background: linear-gradient(rgb(116, 62, 10) 0px, transparent 100%), #111;
+            border: 1px solid rgb(116, 62, 10);
+        }
+        tr.rarity-row-Mythic td.col-default:not(.na-cell):not(.empty-cell) {
+            background: linear-gradient(180deg, #a89442 0, transparent 100%), #111;
+            border: 1px solid #a89442;
+        }
+
+        /* Variant-Specific Border Accents */
+        th.th-special, td.col-special:not(.na-cell):not(.empty-cell) { border: 1px solid rgb(91, 47, 143); }
+        th.th-infinite, td.col-infinite:not(.na-cell):not(.empty-cell) { border: 1px solid #4a7f9e; }
+        th.th-gold, td.col-gold:not(.na-cell):not(.empty-cell) { border: 1px solid #b87c00; }
+        th.th-quack, td.col-quack:not(.na-cell):not(.empty-cell) { border: 1px solid #b37d00; }
+        th.th-gummy, td.col-gummy:not(.na-cell):not(.empty-cell) { border: 1px solid #992667; }
+        th.th-galaxy, td.col-galaxy:not(.na-cell):not(.empty-cell) { border: 1px solid #2b1d5e; }
+        th.th-gem, td.col-gem:not(.na-cell):not(.empty-cell) { border: 1px solid #167a6e; }
+        th.th-holofoil, td.col-holofoil:not(.na-cell):not(.empty-cell) { border: 1px solid #4c6c8a; }
+        th.th-cube, td.col-cube:not(.na-cell):not(.empty-cell) { border: 1px solid #6b2d8f; }
+        th.th-cheatmaster, td.col-cheatmaster:not(.na-cell):not(.empty-cell) { border: 1px solid #2e8b57; }
+        th.th-loothacker, td.col-loothacker:not(.na-cell):not(.empty-cell) { border: 1px solid #1f7a8c; }
+        th.th-bountyhunter, td.col-bountyhunter:not(.na-cell):not(.empty-cell) { border: 1px solid #8b2635; }
+        th.th-fortune, td.col-fortune:not(.na-cell):not(.empty-cell) { border: 1px solid #b58900; }
+        th.th-cursed, td.col-cursed:not(.na-cell):not(.empty-cell) { border: 1px solid #3a5a40; }
+        th.th-trick-or-treat, td.col-trick-or-treat:not(.na-cell):not(.empty-cell) { border: 1px solid #c85a17; }
+
+        .section-header-row th { margin-top: 20px; }
+        .completed-header-bg th { background: #ffc107 !important; color: #212529 !important; text-shadow: none !important; }
+        
+        .filter-header { cursor: pointer; user-select: none; transition: opacity 0.2s ease; }
+        .filter-header:hover { opacity: 0.85; }
+        .filter-active { box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.8); text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+        .filter-active::after { content: ' 🔍'; font-size: 0.8em; }
+
+        .card-spacer td, .card-spacer th {
+            height: 16px;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        .header-sub-spacer td {
+            height: 6px;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        tr.main-sprite-row td:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px !important; }
+        tr.main-sprite-row td.last-visible-cell { border-top-right-radius: 8px; border-bottom-right-radius: 8px !important; }
+        tr.main-sprite-row td {
+            box-shadow: 0 8px 10px -3px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid #ddd !important;
+        }
+
+        td.sprite-name-cell { 
+            text-align: left; 
+            font-weight: bold; 
+            background-color: transparent; 
+            color: #111; 
+            position: relative; 
+            overflow: visible;
+        }
+        td.sprite-name-cell:hover {
+            z-index: 999;
+        }
+        .sprite-name-wrapper { display: flex; align-items: center; white-space: nowrap; position: relative; z-index: 10; }
+        .sprite-name-text { font-family: 'Gemunu Libre Medium', sans-serif; letter-spacing: 0.5px; font-size: 1.1em; }
+        .rarity-badge { display: inline-block; width: 64px; padding: 3px 0; border-radius: 4px; margin-right: 8px; flex-shrink: 0; text-align: center; font-size: 0.62em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(0,0,0,0.3); box-shadow: inset 0 0 4px rgba(255,255,255,0.3); color: white; text-shadow: 0 2px 3px rgba(0,0,0,0.8); }
+        .rarity-Common { background-color: #8c8c8c; } .rarity-Rare { background-color: #32e6ff; } .rarity-Epic { background-color: #9b62ff; } .rarity-Legendary { background-color: #ffa12b; } .rarity-Mythic { background-color: #ffe16d; } .rarity-Iconic { background-color: #ffe16d; } 
+
+        .sprite-photo { 
+            width: 34px; 
+            height: 34px; 
+            border-radius: 4px; 
+            margin-right: 7px; 
+            object-fit: contain; 
+            flex-shrink: 0; 
+            cursor: pointer; 
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8)); 
+            transition: transform 0.2s ease, filter 0.2s ease; 
+            position: relative; 
+            z-index: 10;
+        }
+        .sprite-photo:hover { 
+            transform: scale(2.5); 
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 1)); 
+            z-index: 1000;
+        }
+
+        .variant-hover-container { 
+            position: absolute; bottom: 110%; left: 50%; width: 260px; height: 260px; border-radius: 12px; 
+            z-index: 600; opacity: 0; visibility: hidden; pointer-events: none; 
+            transform: translateX(-50%) translateY(10px); transition: all 0.2s ease; 
+            display: flex; justify-content: center; align-items: center; 
+            padding: 10px;
+            background-color: #000;
+            box-sizing: border-box; box-shadow: 0 10px 25px rgba(0,0,0,0.8); 
+            overflow: hidden;
+        }
+        .checkbox-container:hover .variant-hover-container { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+        .variant-hover-inner { 
+            width: 100%; height: 100%; border-radius: 6px; display: flex; justify-content: center; align-items: center; 
+            box-shadow: inset 0 6px 16px rgba(0,0,0,0.8), inset 0 0 8px rgba(0,0,0,0.6); 
+            position: relative; z-index: 2; overflow: hidden; 
+        }
+
+        /* Default Rarity Hover Preview Backgrounds */
+        tr.rarity-row-Rare .variant-hover-container.col-default .variant-hover-inner { 
+            background: linear-gradient(180deg, #104273 0, transparent 100%), #111; 
+        }
+        tr.rarity-row-Epic .variant-hover-container.col-default .variant-hover-inner { 
+            background: linear-gradient(180deg, #4d1566 0, transparent 100%), #111; 
+        }
+        tr.rarity-row-Legendary .variant-hover-container.col-default .variant-hover-inner { 
+            background: linear-gradient(rgb(116, 62, 10) 0px, transparent 100%), #111; 
+        }
+        tr.rarity-row-Mythic .variant-hover-container.col-default .variant-hover-inner { 
+            background: linear-gradient(180deg, #a89442 0, transparent 100%), #111; 
+        }
+
+        .variant-hover-photo { position: relative; z-index: 5; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1.5)); }
+
+        .image-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); justify-content: center; align-items: center; }
+        .image-modal img { max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.9); background: black; padding: 10px; }
+
+        .checkbox-cell { transition: background 0.2s ease, box-shadow 0.2s ease; position: relative; }
+        .checkbox-cell:hover { z-index: 999; }
+        
+        .checkbox-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; z-index: 3;}
+        
+        .checkbox-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            width: 100%; 
+            background-color: rgba(0,0,0,0.6); 
+            padding: 2px 3px; 
+            border-radius: 4px; 
+            position: relative; 
+            z-index: 10;
+            box-sizing: border-box;
+        }
+        
+        input[type="checkbox"] { margin-right: 4px; width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+        
+        label { 
+            cursor: pointer; 
+            user-select: none; 
+            font-size: 0.74em; 
+            font-weight: 700; 
+            color: #ffffff; 
+            line-height: 1.1;
+            text-shadow: 
+                -1px -1px 2px rgba(0,0,0,0.9), 
+                1px -1px 2px rgba(0,0,0,0.9), 
+                -1px 1px 2px rgba(0,0,0,0.9), 
+                1px 1px 2px rgba(0,0,0,0.9),
+                0 0 4px rgba(0,0,0,0.8); 
+        }
+
+        .checkbox-cell.checked-cell { 
+            box-shadow: 0 8px 10px -3px rgba(0, 0, 0, 0.3), inset 0 0 0 1000px rgba(0, 0, 0, 0.60) !important; 
+        }
+        .checkbox-cell.checked-cell label {
+            color: #bfffbf !important;
+            text-shadow: 
+                -1px -1px 2px rgba(0,0,0,0.9), 
+                1px -1px 2px rgba(0,0,0,0.9), 
+                -1px 1px 2px rgba(0,0,0,0.9), 
+                1px 1px 2px rgba(0,0,0,0.9),
+                0 0 6px rgba(0,255,0,0.5);
+        }
+
+        .mastered-cell {
+            background: linear-gradient(135deg, #28a745 0%, #218838 100%) !important;
+            box-shadow: 0 8px 10px -3px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(0,0,0,0.3) !important;
+        }
+        .mastered-cell label {
+            color: #ffffff !important;
+            text-shadow: 
+                -1px -1px 2px rgba(0,0,0,0.8), 
+                1px -1px 2px rgba(0,0,0,0.8), 
+                -1px 1px 2px rgba(0,0,0,0.8), 
+                1px 1px 2px rgba(0,0,0,0.8),
+                0 0 8px rgba(255,255,255,0.6);
+        }
+
+        .na-cell {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(0, 0, 0, 0.22),
+                rgba(0, 0, 0, 0.22) 1.5px,
+                transparent 1.5px,
+                transparent 5px
+            ) !important;
+            border: 1px solid #e0e0e0 !important;
+            pointer-events: none;
+        }
+
+        .empty-cell {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            pointer-events: none;
+        }
+
+        td.sprite-name-cell.row-complete { background-color: #fff3cd !important; color: #856404; }
+        
+        /* Mastery Crown Image Styling */
+        .mastery-crown {
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+            cursor: pointer;
+            margin-top: 6px;
+            opacity: 0.85;
+            user-select: none;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: 
+                grayscale(100%) 
+                brightness(1.3)
+                drop-shadow(-1px -1px 0 #000)
+                drop-shadow(1px -1px 0 #000)
+                drop-shadow(-1px 1px 0 #000)
+                drop-shadow(1px 1px 0 #000)
+                drop-shadow(0 3px 5px rgba(0,0,0,0.95));
+        }
+        .mastery-crown.active {
+            opacity: 1;
+            transform: scale(1.25);
+            filter: 
+                grayscale(0%) 
+                drop-shadow(0 0 4px rgba(255, 215, 0, 0.95))
+                drop-shadow(0 0 10px rgba(255, 140, 0, 0.85))
+                drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.95));
+        }
+
+        @keyframes masterySparkle {
+            0% { transform: scale(1); filter: brightness(1); }
+            30% { transform: scale(1.6); filter: brightness(1.2); box-shadow: 0 0 15px 5px rgba(255,215,0,0.6); background: rgba(255, 215, 0, 0.2); border-radius: 8px; }
+            50% { transform: scale(2.2); filter: brightness(1.4); box-shadow: 0 0 40px 20px rgba(255,215,0,1), inset 0 0 20px rgba(255,255,255,0.8); background: rgba(255, 255, 255, 0.6); border-radius: 8px; }
+            70% { transform: scale(1.6); filter: brightness(1.2); box-shadow: 0 0 15px 5px rgba(255,215,0,0.6); background: rgba(255, 215, 0, 0.2); border-radius: 8px; }
+            100% { transform: scale(1); filter: brightness(1); box-shadow: none; background: transparent; border-radius: 0; }
+        }
+
+        .mastering-anim {
+            animation: masterySparkle 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 9999 !important;
+        }
+
+        @keyframes sparklePop {
+            0% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: scale(2) rotate(180deg); filter: drop-shadow(0 0 10px white); }
+            100% { opacity: 0; transform: scale(2.5) rotate(360deg); }
+        }
+
+        .mastering-anim::before, .mastering-anim::after {
+            content: '✨';
+            position: absolute;
+            font-size: 2.5em;
+            pointer-events: none;
+            z-index: 10000;
+            animation: sparklePop 1.5s ease-out forwards;
+        }
+
+        .mastering-anim::before { top: -20px; left: -20px; }
+        .mastering-anim::after { bottom: -20px; right: -20px; animation-delay: 0.1s; }
+
+        .flying-row-clone {
+            position: fixed !important;
+            margin: 0 !important;
+            z-index: 99999 !important;
+            pointer-events: none !important;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+            border-radius: 8px;
+            transition: top 1.6s ease-in-out,
+                        left 1.6s ease-in-out,
+                        opacity 1.6s ease-in-out,
+                        transform 1.6s ease-in-out !important;
+        }
+
+        @keyframes flightPulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 1; filter: brightness(1.12); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .flight-pulse {
+            animation: flightPulse 1.6s ease-in-out forwards;
+        }
+
+        .loading-banner {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        .reset-btn { display: block; margin: 20px auto 0 auto; background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .reset-btn:hover { background-color: #bd2130; }
+    </style>
+    <style id="dynamic-variant-styles"></style>
+</head>
+<body>
+    <h1>Fortnite Sprites Checklist</h1>
+    <div class="chaptertitle">Chapter 8: Season 1</div>
+    <div id="sync-subtitle" class="subtitle">Select or create a profile to save progress to the cloud</div>
+
+    <!-- Profile Selector & Auth Controls -->
+    <div class="profile-panel">
+        <select id="profile-select" onchange="onProfileSelectChange()">
+            <option value="">-- Select Profile --</option>
+            <option value="__NEW__">+ Add New Profile</option>
+        </select>
+
+        <input type="text" id="new-profile-name" placeholder="Profile Name" style="display: none;" maxlength="30">
+        <input type="password" id="profile-pin" inputmode="numeric" pattern="[0-9]*" placeholder="PIN (4+ digits)" style="display: none;">
+        <button id="profile-action-btn" class="profile-btn" onclick="handleProfileAction()" style="display: none;">Load Profile</button>
+        <button id="profile-logout-btn" class="profile-btn secondary" onclick="unloadProfile()" style="display: none;">Switch / Lock</button>
+
+        <div id="profile-status" class="profile-status status-info"></div>
+    </div>
+
+    <!-- Season / Origin Filter Buttons -->
+    <div id="season-filter-bar" class="season-filter-bar"></div>
+
+    <div class="top-controls">
+        <button id="sort-toggle-btn" class="sort-btn" onclick="toggleSort()">🔤 Sort: Alphabetical</button>
+    </div>
+
+    <div id="loading-banner" class="loading-banner">Loading active sprites and variants from database...</div>
+
+    <table id="checklist-table" style="display: none;">
+        <colgroup id="table-colgroup"></colgroup>
+        <thead id="main-thead"></thead>
+        <tbody id="checklist-table-body"></tbody>
+        <tbody id="completed-header" style="display: none;"></tbody>
+        <tbody id="completed-table-body"></tbody>
+    </table>
+
+    <button class="reset-btn" onclick="clearProgress()">Clear All Progress</button>
+
+    <div id="imageModal" class="image-modal" onclick="closeModal()">
+        <img id="modalImage" src="" alt="Enlarged Sprite Photo">
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAoW_SRZx677BuX9FT3W_-SZgcsjdlrbLE",
+            authDomain: "sprite-tracker-e9c85.firebaseapp.com",
+            databaseURL: "https://sprite-tracker-e9c85-default-rtdb.firebaseio.com",
+            projectId: "sprite-tracker-e9c85",
+            storageBucket: "sprite-tracker-e9c85.firebasestorage.app",
+            messagingSenderId: "1046237295932",
+            appId: "1:1046237295932:web:25c3d1192b4319dab11a39"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let allVariants = [];    // [{ key, label, cssClass, background, order, active }]
+        let visibleVariants = []; // Subset of allVariants required for current season filter
+        let allSprites = [];     // [{ key, name, rarity, order, active, origin, origins, speciallabel, images }]
+        let chaptersList = [];   // [{ key, name, order }]
+
+        const tableBody = document.getElementById('checklist-table-body');
+        const completedBody = document.getElementById('completed-table-body');
+        
+        let currentSort = localStorage.getItem('spriteSortPreference') || 'default';
+        let activeSeasonFilter = 'CURRENT'; // 'CURRENT' | 'ALL' | <chapter.name>
+        let activeFilterColumn = null;
+        let activeProfileKey = null;
+        let activeProfileDisplayName = null;
+        let cachedProfileNames = {}; // { normalizedKey: displayName }
+        let cachedLoadedProfileData = null;
+
+        // --- Dynamic Catalog Loading & Rendering ---
+
+        function injectDynamicVariantStyles(variants) {
+            const styleEl = document.getElementById('dynamic-variant-styles');
+            let cssRules = '';
+
+            variants.forEach(v => {
+                if (!v.background) return;
+                const cleanBg = String(v.background).replace(/;+$/, '').trim();
+                const isUrl = /^https?:\/\//i.test(cleanBg);
+                const cssClass = v.cssClass || v.key;
+
+                const bgRule = isUrl
+                    ? `background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('${cleanBg}'); background-size: cover; background-position: center;`
+                    : `background: ${cleanBg};`;
+
+                cssRules += `
+                    th.th-${cssClass},
+                    td.col-${cssClass}:not(.na-cell):not(.empty-cell),
+                    .variant-hover-container.col-${cssClass} .variant-hover-inner {
+                        ${bgRule}
+                    }
+                `;
+            });
+
+            styleEl.textContent = cssRules;
+        }
+
+        function buildSeasonFilterButtons() {
+            const bar = document.getElementById('season-filter-bar');
+            bar.innerHTML = '';
+
+            const buttons = [
+                { value: 'CURRENT', label: 'Current' },
+                { value: 'ALL', label: 'All' },
+                ...chaptersList.map(ch => ({ value: ch.name, label: ch.name }))
+            ];
+
+            buttons.forEach(btnInfo => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'season-btn' + (activeSeasonFilter === btnInfo.value ? ' season-active' : '');
+                btn.textContent = btnInfo.label;
+                btn.setAttribute('data-season', btnInfo.value);
+                btn.onclick = () => setSeasonFilter(btnInfo.value);
+                bar.appendChild(btn);
+            });
+        }
+
+        function setSeasonFilter(seasonValue) {
+            activeSeasonFilter = seasonValue;
+            document.querySelectorAll('#season-filter-bar .season-btn').forEach(btn => {
+                if (btn.getAttribute('data-season') === seasonValue) {
+                    btn.classList.add('season-active');
+                } else {
+                    btn.classList.remove('season-active');
+                }
+            });
+            applyFilter();
+        }
+
+        function spriteMatchesSeasonFilter(sprite) {
+            if (!sprite) return false;
+            if (activeSeasonFilter === 'ALL') return true;
+            if (activeSeasonFilter === 'CURRENT') return sprite.active === true;
+
+            const target = activeSeasonFilter.trim().toLowerCase();
+            const rawOrigins = sprite.origins !== undefined ? sprite.origins : sprite.origin;
+            if (!rawOrigins) return false;
+
+            if (Array.isArray(rawOrigins)) {
+                return rawOrigins.some(o => String(o).trim().toLowerCase() === target);
+            }
+            if (typeof rawOrigins === 'object') {
+                return Object.values(rawOrigins).some(o => String(o).trim().toLowerCase() === target);
+            }
+            return String(rawOrigins).trim().toLowerCase() === target;
+        }
+
+        function getRequiredVariantsForCurrentSeason() {
+            const matchingSprites = allSprites.filter(spriteMatchesSeasonFilter);
+            const required = allVariants.filter(v =>
+                matchingSprites.some(sprite =>
+                    sprite.images &&
+                    sprite.images[v.key] !== undefined &&
+                    sprite.images[v.key] !== ''
+                )
+            );
+            return required.length > 0 ? required : allVariants.filter(v => v.active === true);
+        }
+
+        function updateVisibleVariantColumns() {
+            visibleVariants = getRequiredVariantsForCurrentSeason();
+            const visibleCssClasses = new Set(visibleVariants.map(v => v.cssClass || v.key));
+
+            // If active column filter is hidden in this season view, reset it
+            if (activeFilterColumn && !visibleCssClasses.has(activeFilterColumn)) {
+                activeFilterColumn = null;
+                document.querySelectorAll('.filter-header').forEach(th => th.classList.remove('filter-active'));
+            }
+
+            // Update colgroup to match visible columns
+            document.getElementById('table-colgroup').innerHTML = buildColgroupHTML(visibleVariants);
+
+            // Update all colspan cells (spacers & Mastered Sprites banner)
+            const totalCols = visibleVariants.length + 1;
+            document.querySelectorAll('#checklist-table [data-dynamic-colspan]').forEach(el => {
+                el.setAttribute('colspan', totalCols);
+            });
+
+            // Toggle visibility of variant headers and cells
+            allVariants.forEach(v => {
+                const cssClass = v.cssClass || v.key;
+                const isVisible = visibleCssClasses.has(cssClass);
+                document.querySelectorAll(`.th-${cssClass}, .col-${cssClass}`).forEach(el => {
+                    el.style.display = isVisible ? '' : 'none';
+                });
+            });
+
+            // Apply rounded right border corners to the rightmost visible cell of each row
+            const lastVisibleVariant = visibleVariants[visibleVariants.length - 1];
+            const lastCssClass = lastVisibleVariant ? (lastVisibleVariant.cssClass || lastVisibleVariant.key) : null;
+            document.querySelectorAll('tr.main-sprite-row td.last-visible-cell').forEach(td => {
+                td.classList.remove('last-visible-cell');
+            });
+            if (lastCssClass) {
+                document.querySelectorAll(`tr.main-sprite-row td.col-${lastCssClass}`).forEach(td => {
+                    td.classList.add('last-visible-cell');
+                });
+            }
+        }
+
+        function buildColgroupHTML(variants) {
+            const nameColWidth = 245;
+            const fixedVariantWidth = 110;
+
+            const variantCols = variants
+                .map(() => `<col style="width: ${fixedVariantWidth}px;">`)
+                .join('');
+
+            return `<col style="width: ${nameColWidth}px;">${variantCols}`;
+        }
+
+        function buildHeaderRowHTML(variants) {
+            const variantHeaders = variants.map(v => {
+                const cssClass = v.cssClass || v.key;
+                return `<th class="th-${cssClass} filter-header" onclick="toggleFilter('${cssClass}')" title="Click to filter unchecked">${v.label}</th>`;
+            }).join('');
+
+            return `
+                <tr>
+                    <th>Sprite Name</th>
+                    ${variantHeaders}
+                </tr>
+            `;
+        }
+
+        function buildTableStructure() {
+            const totalCols = allVariants.length + 1;
+            const headerRowHTML = buildHeaderRowHTML(allVariants);
+
+            document.getElementById('table-colgroup').innerHTML = buildColgroupHTML(allVariants);
+
+            document.getElementById('main-thead').innerHTML = `
+                ${headerRowHTML}
+                <tr class="card-spacer"><td data-dynamic-colspan colspan="${totalCols}"></td></tr>
+            `;
+
+            document.getElementById('completed-header').innerHTML = `
+                <tr class="card-spacer"><td data-dynamic-colspan colspan="${totalCols}"></td></tr>
+                <tr class="section-header-row completed-header-bg">
+                    <th data-dynamic-colspan colspan="${totalCols}">Mastered Sprites</th>
+                </tr>
+                <tr class="header-sub-spacer"><td data-dynamic-colspan colspan="${totalCols}"></td></tr>
+                ${headerRowHTML}
+                <tr class="card-spacer"><td data-dynamic-colspan colspan="${totalCols}"></td></tr>
+            `;
+
+            tableBody.innerHTML = '';
+            completedBody.innerHTML = '';
+
+            allSprites.forEach((sprite, index) => {
+                const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
+                const defaultImage = (sprite.images && sprite.images.default) || '';
+                const specialOverride = sprite.speciallabel || sprite.specialLabel || '';
+
+                const uRow = document.createElement('tr');
+                uRow.id = `unmastered-row-${index}`;
+                uRow.className = `main-sprite-row rarity-row-${sprite.rarity}`;
+                uRow.setAttribute('data-index', index);
+                uRow.setAttribute('data-name', sprite.name.toLowerCase());
+
+                const uNameCell = document.createElement('td');
+                uNameCell.className = 'sprite-name-cell';
+                uNameCell.innerHTML = `
+                    <div class="sprite-name-wrapper">
+                        <span class="rarity-badge rarity-${sprite.rarity}">${sprite.rarity}</span>
+                        <img class="sprite-photo" src="${defaultImage}" alt="${sprite.name} Photo" onclick="openModal('${defaultImage}')" onerror="this.src='https://via.placeholder.com/40x40?text=Sprite'">
+                        <span class="sprite-name-text">${sprite.name}</span>
+                    </div>
+                `;
+                uRow.appendChild(uNameCell);
+
+                const mRow = document.createElement('tr');
+                mRow.id = `mastered-row-${index}`;
+                mRow.className = `main-sprite-row rarity-row-${sprite.rarity}`;
+                mRow.setAttribute('data-index', index);
+                mRow.setAttribute('data-name', sprite.name.toLowerCase());
+                mRow.style.display = 'none';
+
+                const mNameCell = document.createElement('td');
+                mNameCell.className = 'sprite-name-cell';
+                mNameCell.innerHTML = uNameCell.innerHTML;
+                mRow.appendChild(mNameCell);
+
+                allVariants.forEach((variant) => {
+                    const variantKey = variant.key;
+                    const variantCssClass = variant.cssClass || variantKey;
+                    const finishDisplayName = (variantKey === 'special' && specialOverride)
+                        ? specialOverride
+                        : variant.label;
+                    const uniqueId = `${safeSpriteId}-${variant.label}`;
+
+                    const uCell = document.createElement('td');
+                    uCell.id = `uCell-${uniqueId}`;
+
+                    const mCell = document.createElement('td');
+                    mCell.id = `mCell-${uniqueId}`;
+
+                    const hasVariant = sprite.images && (sprite.images[variantKey] !== undefined && sprite.images[variantKey] !== '');
+
+                    if (!hasVariant) {
+                        uCell.className = `checkbox-cell col-${variantCssClass} na-cell`;
+                        mCell.className = `checkbox-cell col-${variantCssClass} na-cell empty-cell`;
+                    } else {
+                        uCell.className = `checkbox-cell col-${variantCssClass}`;
+                        mCell.className = `checkbox-cell col-${variantCssClass} empty-cell`;
+
+                        const imgPath = sprite.images[variantKey];
+
+                        const content = document.createElement('div');
+                        content.id = `content-${uniqueId}`;
+                        content.className = 'checkbox-container';
+                        content.setAttribute('data-row-index', index);
+                        content.innerHTML = `
+                            <div class="checkbox-row">
+                                <input type="checkbox" id="${uniqueId}" onchange="saveCheckboxProgress(this)">
+                                <label for="${uniqueId}">${finishDisplayName}</label>
+                            </div>
+                            <img class="mastery-crown" id="crown-${uniqueId}" src="https://fortnite.gg/img/x/sprites/crown.webp" alt="Mastery Crown" onclick="toggleCrown('${uniqueId}', this)" title="Mark as Mastered">
+                            <div class="variant-hover-container col-${variantCssClass}">
+                                <div class="variant-hover-inner">
+                                    <img class="variant-hover-photo" src="${imgPath}" alt="${sprite.name} ${finishDisplayName}" onerror="this.src='https://via.placeholder.com/260x260?text=Sprite'">
+                                </div>
+                            </div>
+                        `;
+
+                        uCell.appendChild(content);
+                    }
+                    uRow.appendChild(uCell);
+                    mRow.appendChild(mCell);
+                });
+
+                tableBody.appendChild(uRow);
+                const uSpacer = document.createElement('tr');
+                uSpacer.id = `u-spacer-row-${index}`;
+                uSpacer.className = 'card-spacer';
+                uSpacer.innerHTML = `<td data-dynamic-colspan colspan="${totalCols}"></td>`;
+                tableBody.appendChild(uSpacer);
+
+                completedBody.appendChild(mRow);
+                const mSpacer = document.createElement('tr');
+                mSpacer.id = `m-spacer-row-${index}`;
+                mSpacer.className = 'card-spacer';
+                mSpacer.innerHTML = `<td data-dynamic-colspan colspan="${totalCols}"></td>`;
+                completedBody.appendChild(mSpacer);
+            });
+        }
+
+        async function loadCatalogFromDatabase() {
+            const loadingBanner = document.getElementById('loading-banner');
+            const tableEl = document.getElementById('checklist-table');
+
+            try {
+                const [variantsSnap, spritesSnap, chaptersSnap] = await Promise.all([
+                    get(ref(db, 'variants')),
+                    get(ref(db, 'sprites')),
+                    get(ref(db, 'chapters'))
+                ]);
+
+                const rawVariants = variantsSnap.val() || {};
+                const rawSprites = spritesSnap.val() || {};
+                const rawChapters = chaptersSnap.val() || {};
+
+                allVariants = Object.entries(rawVariants)
+                    .map(([key, val]) => ({ key, ...val }))
+                    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+                allSprites = Object.entries(rawSprites)
+                    .map(([key, val]) => ({ key, ...val }))
+                    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+                chaptersList = Object.entries(rawChapters)
+                    .map(([key, val]) => ({ key, ...val }))
+                    .filter(c => c && c.name)
+                    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+                buildSeasonFilterButtons();
+
+                if (allVariants.length === 0 || allSprites.length === 0) {
+                    loadingBanner.textContent = "No variants or sprites found in database.";
+                    return;
+                }
+
+                injectDynamicVariantStyles(allVariants);
+                buildTableStructure();
+
+                loadingBanner.style.display = 'none';
+                tableEl.style.display = '';
+
+                if (activeProfileKey && cachedLoadedProfileData) {
+                    applyStateToUI(cachedLoadedProfileData);
+                } else {
+                    loadInitialLocalProgress();
+                }
+            } catch (err) {
+                console.error("Failed to load sprites/variants/chapters from Firebase:", err);
+                loadingBanner.textContent = "Error loading sprites and variants from database. Please refresh.";
+                loadingBanner.style.color = "#dc3545";
+            }
+        }
+
+        // --- Helper & Firebase Sync Functions ---
+
+        function normalizeProfileKey(name) {
+            return name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
+        }
+
+        function setStatus(message, type = 'info') {
+            const statusEl = document.getElementById('profile-status');
+            statusEl.textContent = message;
+            statusEl.className = `profile-status status-${type}`;
+        }
+
+        function getCurrentStateSnapshot() {
+            const baseCheckboxes = (cachedLoadedProfileData && cachedLoadedProfileData.checkboxes)
+                ? { ...cachedLoadedProfileData.checkboxes }
+                : {};
+            const baseCrowns = (cachedLoadedProfileData && cachedLoadedProfileData.crowns)
+                ? { ...cachedLoadedProfileData.crowns }
+                : {};
+
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                if (cb.checked) {
+                    baseCheckboxes[cb.id] = true;
+                } else {
+                    delete baseCheckboxes[cb.id];
+                }
+            });
+
+            document.querySelectorAll('.mastery-crown').forEach(cr => {
+                if (cr.classList.contains('active')) {
+                    baseCrowns[cr.id] = true;
+                } else {
+                    delete baseCrowns[cr.id];
+                }
+            });
+
+            return {
+                checkboxes: baseCheckboxes,
+                crowns: baseCrowns,
+                sortPreference: currentSort
+            };
+        }
+
+        function applyStateToUI(stateData) {
+            cachedLoadedProfileData = stateData || {};
+            const checkboxesData = cachedLoadedProfileData.checkboxes || {};
+            const crownsData = cachedLoadedProfileData.crowns || {};
+            currentSort = cachedLoadedProfileData.sortPreference || 'default';
+            updateSortBtnUI();
+
+            document.querySelectorAll('.mastery-crown').forEach(crown => {
+                if (crownsData[crown.id]) {
+                    crown.classList.add('active');
+                } else {
+                    crown.classList.remove('active');
+                }
+            });
+
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = !!checkboxesData[checkbox.id];
+                updateCellPosition(checkbox.id);
+            });
+
+            allSprites.forEach((_, rowIndex) => {
+                syncRowSection(rowIndex);
+            });
+
+            sortSection(tableBody);
+            sortSection(completedBody);
+            applyFilter();
+        }
+
+        async function syncStateToFirebase() {
+            if (!activeProfileKey) return;
+            try {
+                const state = getCurrentStateSnapshot();
+                cachedLoadedProfileData = state;
+                await set(ref(db, `profiles/${activeProfileKey}/data`), state);
+            } catch (err) {
+                console.error("Error saving to Firebase:", err);
+                setStatus("Warning: Failed to sync changes to cloud.", "error");
+            }
+        }
+
+        function initProfileListListener() {
+            const namesRef = ref(db, 'profileNames');
+            onValue(namesRef, (snapshot) => {
+                const data = snapshot.val() || {};
+                cachedProfileNames = data;
+
+                const select = document.getElementById('profile-select');
+                const previousSelection = select.value;
+
+                select.innerHTML = `
+                    <option value="">-- Select Profile --</option>
+                    <option value="__NEW__">+ Add New Profile</option>
+                `;
+
+                const sortedEntries = Object.entries(data).sort((a, b) =>
+                    String(a[1]).localeCompare(String(b[1]), undefined, { sensitivity: 'base' })
+                );
+
+                sortedEntries.forEach(([key, displayName]) => {
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    opt.textContent = displayName;
+                    select.appendChild(opt);
+                });
+
+                if (activeProfileKey && data[activeProfileKey]) {
+                    select.value = activeProfileKey;
+                } else if (previousSelection === '__NEW__') {
+                    select.value = '__NEW__';
+                }
+            }, (error) => {
+                console.error("Failed to fetch profile names:", error);
+                setStatus("Error connecting to Firebase database.", "error");
+            });
+        }
+
+        function onProfileSelectChange() {
+            const select = document.getElementById('profile-select');
+            const val = select.value;
+            const nameInput = document.getElementById('new-profile-name');
+            const pinInput = document.getElementById('profile-pin');
+            const actionBtn = document.getElementById('profile-action-btn');
+            const logoutBtn = document.getElementById('profile-logout-btn');
+
+            pinInput.value = '';
+            setStatus('');
+
+            if (val === '') {
+                nameInput.style.display = 'none';
+                pinInput.style.display = 'none';
+                actionBtn.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                if (activeProfileKey) {
+                    unloadProfile(false);
+                }
+            } else if (val === '__NEW__') {
+                nameInput.style.display = 'inline-block';
+                nameInput.value = '';
+                pinInput.style.display = 'inline-block';
+                actionBtn.style.display = 'inline-block';
+                actionBtn.textContent = 'Create Profile';
+                logoutBtn.style.display = 'none';
+                nameInput.focus();
+            } else {
+                nameInput.style.display = 'none';
+                if (val === activeProfileKey) {
+                    pinInput.style.display = 'none';
+                    actionBtn.style.display = 'none';
+                    logoutBtn.style.display = 'inline-block';
+                } else {
+                    pinInput.style.display = 'inline-block';
+                    actionBtn.style.display = 'inline-block';
+                    actionBtn.textContent = 'Load Profile';
+                    logoutBtn.style.display = 'none';
+                    pinInput.focus();
+                }
+            }
+        }
+
+        async function handleProfileAction() {
+            const select = document.getElementById('profile-select');
+            const val = select.value;
+            const pinInput = document.getElementById('profile-pin');
+            const pin = pinInput.value.trim();
+
+            if (!/^\d{4,}$/.test(pin)) {
+                setStatus("PIN must be at least 4 numeric digits.", "error");
+                return;
+            }
+
+            if (val === '__NEW__') {
+                const rawName = document.getElementById('new-profile-name').value.trim();
+                if (!rawName) {
+                    setStatus("Please enter a profile name.", "error");
+                    return;
+                }
+
+                const normalizedKey = normalizeProfileKey(rawName);
+                if (!normalizedKey) {
+                    setStatus("Invalid profile name.", "error");
+                    return;
+                }
+
+                const isDuplicate = Object.keys(cachedProfileNames).some(
+                    existingKey => existingKey.toLowerCase() === normalizedKey
+                ) || Object.values(cachedProfileNames).some(
+                    existingDisplay => String(existingDisplay).trim().toLowerCase() === rawName.toLowerCase()
+                );
+
+                if (isDuplicate) {
+                    setStatus(`A profile named "${rawName}" already exists (case-insensitive).`, "error");
+                    return;
+                }
+
+                setStatus("Creating profile...", "info");
+                try {
+                    const existingSnap = await get(ref(db, `profileNames/${normalizedKey}`));
+                    if (existingSnap.exists()) {
+                        setStatus(`A profile named "${rawName}" already exists.`, "error");
+                        return;
+                    }
+
+                    const currentProgress = getCurrentStateSnapshot();
+
+                    await set(ref(db, `profileNames/${normalizedKey}`), rawName);
+                    await set(ref(db, `profiles/${normalizedKey}`), {
+                        displayName: rawName,
+                        pin: pin,
+                        data: currentProgress
+                    });
+
+                    localStorage.clear();
+
+                    activeProfileKey = normalizedKey;
+                    activeProfileDisplayName = rawName;
+                    cachedLoadedProfileData = currentProgress;
+                    select.value = normalizedKey;
+
+                    document.getElementById('new-profile-name').style.display = 'none';
+                    pinInput.style.display = 'none';
+                    pinInput.value = '';
+                    document.getElementById('profile-action-btn').style.display = 'none';
+                    document.getElementById('profile-logout-btn').style.display = 'inline-block';
+                    document.getElementById('sync-subtitle').textContent = `Cloud Sync Active — Profile: ${rawName}`;
+                    setStatus(`Profile "${rawName}" created and progress saved!`, "success");
+                } catch (err) {
+                    console.error("Create profile failed:", err);
+                    setStatus("Error creating profile in database.", "error");
+                }
+
+            } else if (val) {
+                setStatus("Verifying PIN...", "info");
+                try {
+                    const profileSnap = await get(ref(db, `profiles/${val}`));
+                    if (!profileSnap.exists()) {
+                        setStatus("Profile not found in database.", "error");
+                        return;
+                    }
+
+                    const profileRecord = profileSnap.val();
+                    if (String(profileRecord.pin) !== pin) {
+                        setStatus("Incorrect PIN. Please try again.", "error");
+                        pinInput.value = '';
+                        pinInput.focus();
+                        return;
+                    }
+
+                    activeProfileKey = val;
+                    activeProfileDisplayName = profileRecord.displayName || cachedProfileNames[val] || val;
+
+                    applyStateToUI(profileRecord.data || {});
+
+                    pinInput.style.display = 'none';
+                    pinInput.value = '';
+                    document.getElementById('profile-action-btn').style.display = 'none';
+                    document.getElementById('profile-logout-btn').style.display = 'inline-block';
+                    document.getElementById('sync-subtitle').textContent = `Cloud Sync Active — Profile: ${activeProfileDisplayName}`;
+                    setStatus(`Loaded profile "${activeProfileDisplayName}".`, "success");
+                } catch (err) {
+                    console.error("Load profile failed:", err);
+                    setStatus("Error loading profile from database.", "error");
+                }
+            }
+        }
+
+        function unloadProfile(resetDropdown = true) {
+            activeProfileKey = null;
+            activeProfileDisplayName = null;
+            cachedLoadedProfileData = null;
+            if (resetDropdown) {
+                document.getElementById('profile-select').value = '';
+            }
+            document.getElementById('new-profile-name').style.display = 'none';
+            document.getElementById('profile-pin').style.display = 'none';
+            document.getElementById('profile-pin').value = '';
+            document.getElementById('profile-action-btn').style.display = 'none';
+            document.getElementById('profile-logout-btn').style.display = 'none';
+            document.getElementById('sync-subtitle').textContent = "Select or create a profile to save progress to the cloud";
+            setStatus("Profile locked. Showing unmodified board.", "info");
+
+            applyStateToUI({});
+        }
+
+        document.getElementById('profile-pin').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleProfileAction();
+        });
+        document.getElementById('new-profile-name').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleProfileAction();
+        });
+
+        // --- UI & Checklist Logic ---
+
+        function openModal(imageSrc) {
+            if (!imageSrc) imageSrc = 'https://via.placeholder.com/400x400?text=Sprite';
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = imageSrc;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        function toggleFilter(columnName) {
+            if (activeFilterColumn === columnName) {
+                activeFilterColumn = null;
+                document.querySelectorAll('.filter-header').forEach(th => th.classList.remove('filter-active'));
+            } else {
+                activeFilterColumn = columnName;
+                document.querySelectorAll('.filter-header').forEach(th => th.classList.remove('filter-active'));
+                document.querySelectorAll('.th-' + columnName).forEach(th => th.classList.add('filter-active'));
+            }
+            applyFilter();
+        }
+
+        function applyFilter() {
+            updateVisibleVariantColumns();
+
+            const uRows = Array.from(document.getElementById('checklist-table-body').querySelectorAll('tr.main-sprite-row'));
+            const mRows = Array.from(document.getElementById('completed-table-body').querySelectorAll('tr.main-sprite-row'));
+            
+            allSprites.forEach((_, index) => syncRowSection(index));
+
+            if (activeFilterColumn) {
+                uRows.forEach(row => {
+                    if (row.style.display === 'none') return; 
+                    
+                    const cell = row.querySelector('.col-' + activeFilterColumn);
+                    const checkbox = cell ? cell.querySelector('input[type="checkbox"]') : null;
+                    
+                    if (!checkbox || checkbox.checked) {
+                        row.style.display = 'none';
+                        const index = row.getAttribute('data-index');
+                        const uSpacer = document.getElementById(`u-spacer-row-${index}`);
+                        if (uSpacer) uSpacer.style.display = 'none';
+                    }
+                });
+                
+                mRows.forEach(row => {
+                    row.style.display = 'none';
+                    const index = row.getAttribute('data-index');
+                    const mSpacer = document.getElementById(`m-spacer-row-${index}`);
+                    if (mSpacer) mSpacer.style.display = 'none';
+                });
+            }
+            
+            toggleHeaders(); 
+        }
+
+        function updateSortBtnUI() {
+            const btn = document.getElementById('sort-toggle-btn');
+            if (currentSort === 'alphabetical') {
+                btn.innerHTML = '🔢 Sort: Default Order';
+                btn.classList.add('sort-active');
+            } else {
+                btn.innerHTML = '🔤 Sort: Alphabetical';
+                btn.classList.remove('sort-active');
+            }
+        }
+
+        function toggleSort() {
+            currentSort = currentSort === 'default' ? 'alphabetical' : 'default';
+            if (activeProfileKey) {
+                syncStateToFirebase();
+            } else {
+                localStorage.setItem('spriteSortPreference', currentSort);
+            }
+            updateSortBtnUI();
+            sortSection(tableBody);
+            sortSection(completedBody);
+        }
+
+        function isSpriteFullyMastered(rowIndex) {
+            const sprite = allSprites[rowIndex];
+            if (!sprite) return false;
+            const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
+
+            let totalVariants = 0;
+            let masteredCount = 0;
+
+            allVariants.forEach(v => {
+                if (sprite.images && sprite.images[v.key] !== undefined && sprite.images[v.key] !== '') {
+                    totalVariants++;
+                    const crown = document.getElementById(`crown-${safeSpriteId}-${v.label}`);
+                    if (crown && crown.classList.contains('active')) {
+                        masteredCount++;
+                    }
+                }
+            });
+
+            return totalVariants > 0 && masteredCount === totalVariants;
+        }
+
+        function toggleCrown(uniqueId, crownElement) {
+            const content = document.getElementById(`content-${uniqueId}`);
+            if (content && content.dataset.animating === 'true') return;
+
+            const rowIndex = parseInt(content.getAttribute('data-row-index'));
+            const wasRowComplete = isSpriteFullyMastered(rowIndex);
+
+            const wasActive = crownElement.classList.contains('active');
+            crownElement.classList.toggle('active');
+            const isCrownActive = crownElement.classList.contains('active');
+
+            const checkbox = document.getElementById(uniqueId);
+            if (checkbox && isCrownActive && !checkbox.checked) {
+                checkbox.checked = true;
+            }
+
+            if (activeProfileKey) {
+                syncStateToFirebase();
+            } else {
+                localStorage.setItem(crownElement.id, isCrownActive);
+                if (checkbox) localStorage.setItem(checkbox.id, checkbox.checked);
+            }
+
+            const isRowCompleteNow = isSpriteFullyMastered(rowIndex);
+
+            updateCellPosition(uniqueId);
+
+            if (isCrownActive && !wasActive && content) {
+                content.dataset.animating = 'true';
+                content.classList.add('mastering-anim');
+
+                setTimeout(() => {
+                    content.classList.remove('mastering-anim');
+                    content.dataset.animating = 'false';
+
+                    if (!wasRowComplete && isRowCompleteNow) {
+                        animateRowTransition(rowIndex, true);
+                    } else {
+                        applyFilter();
+                    }
+                }, 1500);
+            } else if (wasRowComplete && !isRowCompleteNow) {
+                animateRowTransition(rowIndex, false);
+            } else {
+                applyFilter();
+            }
+        }
+
+        function saveCheckboxProgress(checkbox) {
+            const content = document.getElementById(`content-${checkbox.id}`);
+            const rowIndex = content ? parseInt(content.getAttribute('data-row-index')) : -1;
+            const wasRowComplete = rowIndex >= 0 ? isSpriteFullyMastered(rowIndex) : false;
+
+            if (!checkbox.checked) {
+                const crown = document.getElementById(`crown-${checkbox.id}`);
+                if (crown && crown.classList.contains('active')) {
+                    crown.classList.remove('active');
+                    if (!activeProfileKey) localStorage.setItem(crown.id, false);
+                }
+            }
+
+            if (activeProfileKey) {
+                syncStateToFirebase();
+            } else {
+                localStorage.setItem(checkbox.id, checkbox.checked);
+            }
+
+            updateCellPosition(checkbox.id);
+
+            const isRowCompleteNow = rowIndex >= 0 ? isSpriteFullyMastered(rowIndex) : false;
+            if (wasRowComplete && !isRowCompleteNow) {
+                animateRowTransition(rowIndex, false);
+            } else {
+                applyFilter();
+            }
+        }
+
+        function animateRowTransition(rowIndex, isMastering) {
+            const sourceRow = document.getElementById(isMastering ? `unmastered-row-${rowIndex}` : `mastered-row-${rowIndex}`);
+            const targetRow = document.getElementById(isMastering ? `mastered-row-${rowIndex}` : `unmastered-row-${rowIndex}`);
+            if (!sourceRow || !targetRow) {
+                applyFilter();
+                return;
+            }
+
+            const firstRect = sourceRow.getBoundingClientRect();
+            if (firstRect.width === 0 || firstRect.height === 0) {
+                applyFilter();
+                return;
+            }
+
+            const cloneTable = document.createElement('table');
+            cloneTable.className = 'flying-row-clone';
+            const colgroup = document.getElementById('table-colgroup');
+            if (colgroup) {
+                cloneTable.appendChild(colgroup.cloneNode(true));
+            }
+            const cloneTbody = document.createElement('tbody');
+            const clonedRow = sourceRow.cloneNode(true);
+            clonedRow.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+            if (isMastering) {
+                const nameCell = clonedRow.querySelector('.sprite-name-cell');
+                if (nameCell) nameCell.classList.add('row-complete');
+            }
+            cloneTbody.appendChild(clonedRow);
+            cloneTable.appendChild(cloneTbody);
+
+            cloneTable.style.top = `${firstRect.top}px`;
+            cloneTable.style.left = `${firstRect.left}px`;
+            cloneTable.style.width = `${firstRect.width}px`;
+            document.body.appendChild(cloneTable);
+
+            applyFilter();
+
+            const lastRect = targetRow.getBoundingClientRect();
+            targetRow.style.opacity = '0';
+
+            requestAnimationFrame(() => {
+                cloneTable.offsetHeight;
+
+                if (lastRect.width === 0 || lastRect.height === 0) {
+                    cloneTable.style.opacity = '0';
+                    cloneTable.style.transform = 'scale(0.95)';
+                } else {
+                    cloneTable.style.top = `${lastRect.top}px`;
+                    cloneTable.style.left = `${lastRect.left}px`;
+                    cloneTable.classList.add('flight-pulse');
+                }
+
+                setTimeout(() => {
+                    cloneTable.remove();
+                    targetRow.style.opacity = '1';
+                }, 1600);
+            });
+        }
+
+        function updateCellPosition(uniqueId) {
+            const checkbox = document.getElementById(uniqueId);
+            const crown = document.getElementById(`crown-${uniqueId}`);
+            const content = document.getElementById(`content-${uniqueId}`);
+            
+            if (!checkbox || !crown || !content) return;
+
+            const isCrownActive = crown.classList.contains('active');
+            const isChecked = checkbox.checked;
+            
+            const uCell = document.getElementById(`uCell-${uniqueId}`);
+            const mCell = document.getElementById(`mCell-${uniqueId}`);
+
+            [uCell, mCell].forEach(cell => {
+                if (!cell) return;
+                if (isCrownActive) {
+                    cell.classList.add('mastered-cell');
+                    cell.classList.remove('checked-cell');
+                } else {
+                    cell.classList.remove('mastered-cell');
+                    if (isChecked) {
+                        cell.classList.add('checked-cell');
+                    } else {
+                        cell.classList.remove('checked-cell');
+                    }
+                }
+            });
+        }
+
+        function syncRowSection(rowIndex) {
+            const sprite = allSprites[rowIndex];
+            const uRow = document.getElementById(`unmastered-row-${rowIndex}`);
+            const mRow = document.getElementById(`mastered-row-${rowIndex}`);
+            const uSpacer = document.getElementById(`u-spacer-row-${rowIndex}`);
+            const mSpacer = document.getElementById(`m-spacer-row-${rowIndex}`);
+
+            if (!sprite || !uRow || !mRow) return;
+
+            const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
+            const isComplete = isSpriteFullyMastered(rowIndex);
+            const matchesSeason = spriteMatchesSeasonFilter(sprite);
+
+            allVariants.forEach(v => {
+                if (sprite.images && sprite.images[v.key] !== undefined && sprite.images[v.key] !== '') {
+                    const uniqueId = `${safeSpriteId}-${v.label}`;
+                    const content = document.getElementById(`content-${uniqueId}`);
+                    const uCell = document.getElementById(`uCell-${uniqueId}`);
+                    const mCell = document.getElementById(`mCell-${uniqueId}`);
+                    if (!content || !uCell || !mCell) return;
+
+                    if (isComplete) {
+                        if (content.parentElement !== mCell) mCell.appendChild(content);
+                        mCell.classList.remove('empty-cell');
+                        uCell.classList.add('empty-cell');
+                    } else {
+                        if (content.parentElement !== uCell) uCell.appendChild(content);
+                        uCell.classList.remove('empty-cell');
+                        mCell.classList.add('empty-cell');
+                    }
+                }
+            });
+
+            const mNameCell = mRow.querySelector('.sprite-name-cell');
+            if (mNameCell) {
+                if (isComplete) mNameCell.classList.add('row-complete');
+                else mNameCell.classList.remove('row-complete');
+            }
+
+            if (!matchesSeason) {
+                uRow.style.display = 'none';
+                mRow.style.display = 'none';
+                if (uSpacer) uSpacer.style.display = 'none';
+                if (mSpacer) mSpacer.style.display = 'none';
+                return;
+            }
+
+            uRow.style.display = isComplete ? 'none' : '';
+            mRow.style.display = isComplete ? '' : 'none';
+            if (uSpacer) uSpacer.style.display = isComplete ? 'none' : '';
+            if (mSpacer) mSpacer.style.display = isComplete ? '' : 'none';
+        }
+
+        function sortSection(tbody) {
+            const rows = Array.from(tbody.querySelectorAll('tr.main-sprite-row'));
+            rows.sort((a, b) => {
+                if (currentSort === 'alphabetical') {
+                    return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+                } else {
+                    return parseInt(a.getAttribute('data-index')) - parseInt(b.getAttribute('data-index'));
+                }
+            });
+            rows.forEach(row => {
+                tbody.appendChild(row);
+                const index = row.getAttribute('data-index');
+                const isCompleted = tbody.id === 'completed-table-body';
+                const spacer = document.getElementById(isCompleted ? `m-spacer-row-${index}` : `u-spacer-row-${index}`);
+                if (spacer) tbody.appendChild(spacer);
+            });
+        }
+
+        function toggleHeaders() {
+            const completedHeader = document.getElementById('completed-header');
+            const visibleCompletedRows = Array.from(completedBody.querySelectorAll('tr.main-sprite-row')).some(row => row.style.display !== 'none');
+            completedHeader.style.display = visibleCompletedRows ? '' : 'none';
+        }
+
+        function loadInitialLocalProgress() {
+            updateSortBtnUI();
+
+            const crowns = document.querySelectorAll('.mastery-crown');
+            crowns.forEach((crown) => {
+                if (localStorage.getItem(crown.id) === 'true') {
+                    crown.classList.add('active');
+                }
+            });
+
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach((checkbox) => {
+                const savedState = localStorage.getItem(checkbox.id);
+                if (savedState === 'true') {
+                    checkbox.checked = true;
+                }
+                updateCellPosition(checkbox.id);
+            });
+            
+            allSprites.forEach((_, rowIndex) => {
+                syncRowSection(rowIndex);
+            });
+            
+            sortSection(tableBody);
+            sortSection(completedBody);
+            applyFilter(); 
+        }
+
+        function clearProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+            });
+            
+            const crowns = document.querySelectorAll('.mastery-crown');
+            crowns.forEach(crown => {
+                crown.classList.remove('active');
+            });
+            
+            checkboxes.forEach(cb => {
+                updateCellPosition(cb.id);
+            });
+            
+            allSprites.forEach((_, rowIndex) => {
+                syncRowSection(rowIndex);
+            });
+            
+            applyFilter();
+
+            if (activeProfileKey) {
+                cachedLoadedProfileData = { checkboxes: {}, crowns: {}, sortPreference: currentSort };
+                syncStateToFirebase();
+                setStatus(`Cleared progress for "${activeProfileDisplayName}".`, "info");
+            } else {
+                const savedSort = localStorage.getItem('spriteSortPreference');
+                localStorage.clear();
+                if (savedSort) localStorage.setItem('spriteSortPreference', savedSort);
+            }
+        }
+
+        // Expose functions to global scope for inline HTML event handlers
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.toggleFilter = toggleFilter;
+        window.toggleSort = toggleSort;
+        window.toggleCrown = toggleCrown;
+        window.saveCheckboxProgress = saveCheckboxProgress;
+        window.clearProgress = clearProgress;
+        window.onProfileSelectChange = onProfileSelectChange;
+        window.handleProfileAction = handleProfileAction;
+        window.unloadProfile = unloadProfile;
+
+        // Initialize on page load
+        initProfileListListener();
+        loadCatalogFromDatabase();
+    </script>
+</body>
+</html>
