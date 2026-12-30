@@ -675,9 +675,9 @@
                 margin: 16px 0 10px 0;
             }
 
-            /* Each sprite row becomes a rounded card */
+            /* Each sprite row becomes a rounded card (respects JS display: none) */
             tr.main-sprite-row {
-                display: grid !important;
+                display: grid;
                 grid-template-columns: repeat(2, 1fr);
                 gap: 6px;
                 background: #fff;
@@ -686,6 +686,9 @@
                 padding: 10px;
                 margin-bottom: 12px;
                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+            }
+            tr.main-sprite-row[style*="display: none"] {
+                display: none !important;
             }
 
             /* Sprite header spans full card width */
@@ -711,6 +714,9 @@
                 align-items: center;
                 justify-content: center;
                 box-shadow: none !important;
+            }
+            tr.main-sprite-row td.checkbox-cell[style*="display: none"] {
+                display: none !important;
             }
 
             /* Hide N/A and empty placeholder cells on mobile to keep cards compact */
@@ -1855,7 +1861,7 @@
             uRow.style.display = isComplete ? 'none' : '';
             mRow.style.display = isComplete ? '' : 'none';
             if (uSpacer) uSpacer.style.display = isComplete ? 'none' : '';
-            if (mSpacer) mSpacer.style.display = isComplete ? '' : 'none';
+            if (mSpacer) mSpacer.style.display = isComplete ? '' : '';
         }
 
         function sortSection(tbody) {
