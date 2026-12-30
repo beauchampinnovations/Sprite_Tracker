@@ -48,7 +48,7 @@
             font-size: 0.85em;
         }
 
-        /* Profile Management Bar */
+        /* Google Auth Management Bar */
         .profile-panel {
             display: flex;
             flex-wrap: wrap;
@@ -62,17 +62,45 @@
             margin: 0 auto 16px auto;
             max-width: 850px;
         }
-        .profile-panel select,
-        .profile-panel input {
-            padding: 7px 10px;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
+        .google-signin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #ffffff;
+            color: #3c4043;
+            border: 1px solid #dadce0;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
             font-size: 0.85em;
             font-family: inherit;
+            box-shadow: 0 1px 2px rgba(60,64,67,0.15);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .profile-panel input[type="password"] {
-            width: 115px;
-            letter-spacing: 2px;
+        .google-signin-btn:hover {
+            background-color: #f8f9fa;
+            box-shadow: 0 2px 4px rgba(60,64,67,0.22);
+        }
+        .google-signin-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .auth-user-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: #222;
+        }
+        .auth-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #ced4da;
         }
         .profile-btn {
             background-color: #0056b3;
@@ -751,19 +779,25 @@
 <body>
     <h1>Fortnite Sprites Checklist</h1>
     <div class="chaptertitle">Chapter 8: Season 1</div>
-    <div id="sync-subtitle" class="subtitle">Select or create a profile to save progress to the cloud</div>
+    <div id="sync-subtitle" class="subtitle">Sign in with Google to save and sync your progress to the cloud</div>
 
-    <!-- Profile Selector & Auth Controls -->
-    <div class="profile-panel">
-        <select id="profile-select" onchange="onProfileSelectChange()">
-            <option value="">-- Select Profile --</option>
-            <option value="__NEW__">+ Add New Profile</option>
-        </select>
+    <!-- Google Sign-In Controls -->
+    <div class="profile-panel" id="auth-panel">
+        <button id="google-signin-btn" class="google-signin-btn" onclick="handleGoogleSignIn()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            </svg>
+            Sign in with Google
+        </button>
 
-        <input type="text" id="new-profile-name" placeholder="Profile Name" style="display: none;" maxlength="30">
-        <input type="password" id="profile-pin" inputmode="numeric" pattern="[0-9]*" placeholder="PIN (4+ digits)" style="display: none;">
-        <button id="profile-action-btn" class="profile-btn" onclick="handleProfileAction()" style="display: none;">Load Profile</button>
-        <button id="profile-logout-btn" class="profile-btn secondary" onclick="unloadProfile()" style="display: none;">Switch / Lock</button>
+        <span id="auth-user-info" class="auth-user-info" style="display: none;">
+            <img id="auth-avatar" class="auth-avatar" src="" alt="User Avatar" style="display: none;">
+            <span id="auth-user-display"></span>
+        </span>
+        <button id="auth-signout-btn" class="profile-btn secondary" onclick="handleSignOut()" style="display: none;">Sign Out</button>
 
         <div id="profile-status" class="profile-status status-info"></div>
     </div>
@@ -800,7 +834,7 @@
     <div id="confirmModal" class="confirm-modal">
         <div class="confirm-box">
             <h3>Clear All Progress?</h3>
-            <p>This action will uncheck all sprites and mastery crowns for the current view/profile and cannot be undone.</p>
+            <p>This action will uncheck all sprites and mastery crowns for your current account/device and cannot be undone.</p>
             <div class="confirm-actions">
                 <button class="confirm-btn confirm-yes" onclick="confirmClearProgress()">Yes, Clear</button>
                 <button class="confirm-btn confirm-no" onclick="closeResetModal()">Cancel</button>
@@ -811,6 +845,15 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            onAuthStateChanged,
+            signInWithPopup,
+            signInWithRedirect,
+            getRedirectResult,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAoW_SRZx677BuX9FT3W_-SZgcsjdlrbLE",
@@ -824,6 +867,8 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
 
         let allVariants = [];    // [{ key, label, cssClass, background, order, active }]
         let visibleVariants = []; // Subset of allVariants required for current season filter
@@ -836,10 +881,9 @@
         let currentSort = localStorage.getItem('spriteSortPreference') || 'default';
         let activeSeasonFilter = 'CURRENT'; // 'CURRENT' | 'ALL' | <chapter.name>
         let activeFilterColumn = null;
-        let activeProfileKey = null;
+        let activeProfileKey = null; // Firebase Auth UID when signed in
         let activeProfileDisplayName = null;
         let progressUnsubscribe = null;
-        let cachedProfileNames = {}; // { normalizedKey: displayName }
         let cachedLoadedProfileData = null;
 
         // --- Dynamic Catalog Loading & Rendering ---
@@ -1172,11 +1216,7 @@
             }
         }
 
-        // --- Helper & Firebase Sync Functions ---
-
-        function normalizeProfileKey(name) {
-            return name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
-        }
+        // --- Helper & Firebase Google Auth Sync Functions ---
 
         function setStatus(message, type = 'info') {
             const statusEl = document.getElementById('profile-status');
@@ -1249,14 +1289,13 @@
             try {
                 const state = getCurrentStateSnapshot();
                 cachedLoadedProfileData = state;
-                await set(ref(db, `profiles/${activeProfileKey}/data`), state);
+                await set(ref(db, `users/${activeProfileKey}/data`), state);
             } catch (err) {
                 console.error("Error saving to Firebase:", err);
                 setStatus("Warning: Failed to sync changes to cloud.", "error");
             }
         }
 
-        // --- Real-Time Multi-Device Sync ---
         function stopRealtimeSync() {
             if (typeof progressUnsubscribe === 'function') {
                 progressUnsubscribe();
@@ -1264,11 +1303,11 @@
             }
         }
 
-        function startRealtimeSync(profileKey) {
+        function startRealtimeSync(uid) {
             stopRealtimeSync();
-            const progressRef = ref(db, `profiles/${profileKey}/data`);
+            const progressRef = ref(db, `users/${uid}/data`);
             progressUnsubscribe = onValue(progressRef, (snapshot) => {
-                if (activeProfileKey !== profileKey) return;
+                if (activeProfileKey !== uid) return;
                 const remoteData = snapshot.exists() ? snapshot.val() : {};
                 applyStateToUI(remoteData);
             }, (err) => {
@@ -1279,7 +1318,7 @@
         async function refreshActiveProfileFromCloud() {
             if (!activeProfileKey) return;
             try {
-                const snap = await get(ref(db, `profiles/${activeProfileKey}/data`));
+                const snap = await get(ref(db, `users/${activeProfileKey}/data`));
                 if (snap.exists()) {
                     applyStateToUI(snap.val() || {});
                 }
@@ -1300,218 +1339,103 @@
             }
         });
 
-        function initProfileListListener() {
-            const namesRef = ref(db, 'profileNames');
-            onValue(namesRef, (snapshot) => {
-                const data = snapshot.val() || {};
-                cachedProfileNames = data;
+        function updateAuthUI(user) {
+            const signInBtn = document.getElementById('google-signin-btn');
+            const userInfo = document.getElementById('auth-user-info');
+            const avatar = document.getElementById('auth-avatar');
+            const userDisplay = document.getElementById('auth-user-display');
+            const signOutBtn = document.getElementById('auth-signout-btn');
 
-                const select = document.getElementById('profile-select');
-                const previousSelection = select.value;
-
-                select.innerHTML = `
-                    <option value="">-- Select Profile --</option>
-                    <option value="__NEW__">+ Add New Profile</option>
-                `;
-
-                const sortedEntries = Object.entries(data).sort((a, b) =>
-                    String(a[1]).localeCompare(String(b[1]), undefined, { sensitivity: 'base' })
-                );
-
-                sortedEntries.forEach(([key, displayName]) => {
-                    const opt = document.createElement('option');
-                    opt.value = key;
-                    opt.textContent = displayName;
-                    select.appendChild(opt);
-                });
-
-                if (activeProfileKey && data[activeProfileKey]) {
-                    select.value = activeProfileKey;
-                } else if (previousSelection === '__NEW__') {
-                    select.value = '__NEW__';
+            if (user) {
+                signInBtn.style.display = 'none';
+                userInfo.style.display = 'inline-flex';
+                userDisplay.textContent = user.displayName || user.email || 'Signed in';
+                if (user.photoURL) {
+                    avatar.src = user.photoURL;
+                    avatar.style.display = 'inline-block';
+                } else {
+                    avatar.style.display = 'none';
                 }
-            }, (error) => {
-                console.error("Failed to fetch profile names:", error);
-                setStatus("Error connecting to Firebase database.", "error");
+                signOutBtn.style.display = 'inline-block';
+                document.getElementById('sync-subtitle').textContent = `Cloud Sync Active — ${user.displayName || user.email}`;
+            } else {
+                signInBtn.style.display = 'inline-flex';
+                userInfo.style.display = 'none';
+                avatar.style.display = 'none';
+                signOutBtn.style.display = 'none';
+                document.getElementById('sync-subtitle').textContent = "Sign in with Google to save and sync your progress to the cloud";
+            }
+        }
+
+        async function migrateLocalProgressIfNewUser(uid) {
+            try {
+                const userRef = ref(db, `users/${uid}/data`);
+                const snap = await get(userRef);
+                if (!snap.exists()) {
+                    const localSnapshot = getCurrentStateSnapshot();
+                    const hasLocalData = Object.keys(localSnapshot.checkboxes).length > 0 || Object.keys(localSnapshot.crowns).length > 0;
+                    if (hasLocalData) {
+                        await set(userRef, localSnapshot);
+                        setStatus("Signed in! Your existing local progress was synced to your Google account.", "success");
+                    }
+                }
+            } catch (err) {
+                console.error("Initial migration check failed:", err);
+            }
+        }
+
+        function initAuthListener() {
+            getRedirectResult(auth).catch((err) => {
+                console.error("Google redirect sign-in error:", err);
+                setStatus(err.message.replace('Firebase: ', ''), "error");
+            });
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    activeProfileKey = user.uid;
+                    activeProfileDisplayName = user.displayName || user.email || 'Google User';
+                    updateAuthUI(user);
+                    await migrateLocalProgressIfNewUser(user.uid);
+                    startRealtimeSync(user.uid);
+                } else {
+                    stopRealtimeSync();
+                    activeProfileKey = null;
+                    activeProfileDisplayName = null;
+                    cachedLoadedProfileData = null;
+                    updateAuthUI(null);
+                    if (allSprites.length > 0) {
+                        loadInitialLocalProgress();
+                    }
+                }
             });
         }
 
-        function onProfileSelectChange() {
-            const select = document.getElementById('profile-select');
-            const val = select.value;
-            const nameInput = document.getElementById('new-profile-name');
-            const pinInput = document.getElementById('profile-pin');
-            const actionBtn = document.getElementById('profile-action-btn');
-            const logoutBtn = document.getElementById('profile-logout-btn');
-
-            pinInput.value = '';
-            setStatus('');
-
-            if (val === '') {
-                nameInput.style.display = 'none';
-                pinInput.style.display = 'none';
-                actionBtn.style.display = 'none';
-                logoutBtn.style.display = 'none';
-                if (activeProfileKey) {
-                    unloadProfile(false);
-                }
-            } else if (val === '__NEW__') {
-                nameInput.style.display = 'inline-block';
-                nameInput.value = '';
-                pinInput.style.display = 'inline-block';
-                actionBtn.style.display = 'inline-block';
-                actionBtn.textContent = 'Create Profile';
-                logoutBtn.style.display = 'none';
-                nameInput.focus();
-            } else {
-                nameInput.style.display = 'none';
-                if (val === activeProfileKey) {
-                    pinInput.style.display = 'none';
-                    actionBtn.style.display = 'none';
-                    logoutBtn.style.display = 'inline-block';
+        async function handleGoogleSignIn() {
+            setStatus("Signing in with Google...", "info");
+            try {
+                await signInWithPopup(auth, googleProvider);
+                setStatus("Signed in and synced!", "success");
+            } catch (err) {
+                if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+                    await signInWithRedirect(auth, googleProvider);
+                } else if (err.code === 'auth/popup-closed-by-user') {
+                    setStatus("Sign-in canceled.", "info");
                 } else {
-                    pinInput.style.display = 'inline-block';
-                    actionBtn.style.display = 'inline-block';
-                    actionBtn.textContent = 'Load Profile';
-                    logoutBtn.style.display = 'none';
-                    pinInput.focus();
+                    console.error("Google Sign-In error:", err);
+                    setStatus(err.message.replace('Firebase: ', ''), "error");
                 }
             }
         }
 
-        async function handleProfileAction() {
-            const select = document.getElementById('profile-select');
-            const val = select.value;
-            const pinInput = document.getElementById('profile-pin');
-            const pin = pinInput.value.trim();
-
-            if (!/^\d{4,}$/.test(pin)) {
-                setStatus("PIN must be at least 4 numeric digits.", "error");
-                return;
-            }
-
-            if (val === '__NEW__') {
-                const rawName = document.getElementById('new-profile-name').value.trim();
-                if (!rawName) {
-                    setStatus("Please enter a profile name.", "error");
-                    return;
-                }
-
-                const normalizedKey = normalizeProfileKey(rawName);
-                if (!normalizedKey) {
-                    setStatus("Invalid profile name.", "error");
-                    return;
-                }
-
-                const isDuplicate = Object.keys(cachedProfileNames).some(
-                    existingKey => existingKey.toLowerCase() === normalizedKey
-                ) || Object.values(cachedProfileNames).some(
-                    existingDisplay => String(existingDisplay).trim().toLowerCase() === rawName.toLowerCase()
-                );
-
-                if (isDuplicate) {
-                    setStatus(`A profile named "${rawName}" already exists (case-insensitive).`, "error");
-                    return;
-                }
-
-                setStatus("Creating profile...", "info");
-                try {
-                    const existingSnap = await get(ref(db, `profileNames/${normalizedKey}`));
-                    if (existingSnap.exists()) {
-                        setStatus(`A profile named "${rawName}" already exists.`, "error");
-                        return;
-                    }
-
-                    const currentProgress = getCurrentStateSnapshot();
-
-                    await set(ref(db, `profileNames/${normalizedKey}`), rawName);
-                    await set(ref(db, `profiles/${normalizedKey}`), {
-                        displayName: rawName,
-                        pin: pin,
-                        data: currentProgress
-                    });
-
-                    localStorage.clear();
-
-                    activeProfileKey = normalizedKey;
-                    activeProfileDisplayName = rawName;
-                    cachedLoadedProfileData = currentProgress;
-                    select.value = normalizedKey;
-
-                    document.getElementById('new-profile-name').style.display = 'none';
-                    pinInput.style.display = 'none';
-                    pinInput.value = '';
-                    document.getElementById('profile-action-btn').style.display = 'none';
-                    document.getElementById('profile-logout-btn').style.display = 'inline-block';
-                    document.getElementById('sync-subtitle').textContent = `Cloud Sync Active — Profile: ${rawName}`;
-                    setStatus(`Profile "${rawName}" created and progress saved!`, "success");
-                    startRealtimeSync(normalizedKey);
-                } catch (err) {
-                    console.error("Create profile failed:", err);
-                    setStatus("Error creating profile in database.", "error");
-                }
-
-            } else if (val) {
-                setStatus("Verifying PIN...", "info");
-                try {
-                    const profileSnap = await get(ref(db, `profiles/${val}`));
-                    if (!profileSnap.exists()) {
-                        setStatus("Profile not found in database.", "error");
-                        return;
-                    }
-
-                    const profileRecord = profileSnap.val();
-                    if (String(profileRecord.pin) !== pin) {
-                        setStatus("Incorrect PIN. Please try again.", "error");
-                        pinInput.value = '';
-                        pinInput.focus();
-                        return;
-                    }
-
-                    activeProfileKey = val;
-                    activeProfileDisplayName = profileRecord.displayName || cachedProfileNames[val] || val;
-
-                    applyStateToUI(profileRecord.data || {});
-
-                    pinInput.style.display = 'none';
-                    pinInput.value = '';
-                    document.getElementById('profile-action-btn').style.display = 'none';
-                    document.getElementById('profile-logout-btn').style.display = 'inline-block';
-                    document.getElementById('sync-subtitle').textContent = `Cloud Sync Active — Profile: ${activeProfileDisplayName}`;
-                    setStatus(`Loaded profile "${activeProfileDisplayName}".`, "success");
-                    startRealtimeSync(val);
-                } catch (err) {
-                    console.error("Load profile failed:", err);
-                    setStatus("Error loading profile from database.", "error");
-                }
+        async function handleSignOut() {
+            try {
+                await signOut(auth);
+                setStatus("Signed out. Showing local device progress.", "info");
+            } catch (err) {
+                console.error("Sign-out error:", err);
+                setStatus("Error signing out.", "error");
             }
         }
-
-        function unloadProfile(resetDropdown = true) {
-            stopRealtimeSync();
-            activeProfileKey = null;
-            activeProfileDisplayName = null;
-            cachedLoadedProfileData = null;
-            if (resetDropdown) {
-                document.getElementById('profile-select').value = '';
-            }
-            document.getElementById('new-profile-name').style.display = 'none';
-            document.getElementById('profile-pin').style.display = 'none';
-            document.getElementById('profile-pin').value = '';
-            document.getElementById('profile-action-btn').style.display = 'none';
-            document.getElementById('profile-logout-btn').style.display = 'none';
-            document.getElementById('sync-subtitle').textContent = "Select or create a profile to save progress to the cloud";
-            setStatus("Profile locked. Showing unmodified board.", "info");
-
-            applyStateToUI({});
-        }
-
-        document.getElementById('profile-pin').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') handleProfileAction();
-        });
-        document.getElementById('new-profile-name').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') handleProfileAction();
-        });
 
         // --- UI & Checklist Logic ---
 
@@ -1960,12 +1884,11 @@
         window.toggleCrown = toggleCrown;
         window.saveCheckboxProgress = saveCheckboxProgress;
         window.clearProgress = clearProgress;
-        window.onProfileSelectChange = onProfileSelectChange;
-        window.handleProfileAction = handleProfileAction;
-        window.unloadProfile = unloadProfile;
+        window.handleGoogleSignIn = handleGoogleSignIn;
+        window.handleSignOut = handleSignOut;
 
         // Initialize on page load
-        initProfileListListener();
+        initAuthListener();
         loadCatalogFromDatabase();
     </script>
 </body>
