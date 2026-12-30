@@ -854,6 +854,7 @@
             GoogleAuthProvider,
             onAuthStateChanged,
             signInWithPopup,
+            signInWithCredential,
             signInWithRedirect,
             getRedirectResult,
             signOut
@@ -1423,22 +1424,42 @@
         async function handleGoogleSignIn() {
             setStatus("Signing in with Google...", "info");
             try {
+                // Running inside the Capacitor Android app
+                if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+                    const { FirebaseAuthentication } = window.Capacitor.Plugins;
+                    const result = await FirebaseAuthentication.signInWithGoogle();
+                    const idToken = result?.credential?.idToken;
+
+                    if (!idToken) {
+                        throw new Error("Could not retrieve Google ID token.");
+                    }
+
+                    const credential = GoogleAuthProvider.credential(idToken);
+                    await signInWithCredential(auth, credential);
+                    setStatus("Signed in and synced!", "success");
+                    return;
+                }
+
+                // Running in a normal web browser (GitHub Pages)
                 await signInWithPopup(auth, googleProvider);
                 setStatus("Signed in and synced!", "success");
             } catch (err) {
-                if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
-                    await signInWithRedirect(auth, googleProvider);
-                } else if (err.code === 'auth/popup-closed-by-user') {
+                if (err.code === 'auth/popup-closed-by-user') {
                     setStatus("Sign-in canceled.", "info");
+                } else if (err.code === 'auth/popup-blocked') {
+                    setStatus("Popup blocked. Please allow popups for this site and try again.", "error");
                 } else {
                     console.error("Google Sign-In error:", err);
-                    setStatus(err.message.replace('Firebase: ', ''), "error");
+                    setStatus((err.message || "Sign-in failed.").replace('Firebase: ', ''), "error");
                 }
             }
         }
 
         async function handleSignOut() {
             try {
+                if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+                    await window.Capacitor.Plugins.FirebaseAuthentication.signOut();
+                }
                 await signOut(auth);
                 setStatus("Signed out. Showing local device progress.", "info");
             } catch (err) {
