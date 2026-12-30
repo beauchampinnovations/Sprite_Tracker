@@ -271,6 +271,10 @@
             box-shadow: none !important;
             padding: 0 !important;
         }
+        /* Safeguard: collapse any accidental consecutive spacer rows */
+        tr.card-spacer + tr.card-spacer {
+            display: none !important;
+        }
         .header-sub-spacer td {
             height: 6px;
             background: transparent !important;
@@ -1148,18 +1152,24 @@
                 });
 
                 tableBody.appendChild(uRow);
-                const uSpacer = document.createElement('tr');
-                uSpacer.id = `u-spacer-row-${index}`;
-                uSpacer.className = 'card-spacer';
-                uSpacer.innerHTML = `<td data-dynamic-colspan colspan="${totalCols}"></td>`;
-                tableBody.appendChild(uSpacer);
-
                 completedBody.appendChild(mRow);
-                const mSpacer = document.createElement('tr');
-                mSpacer.id = `m-spacer-row-${index}`;
-                mSpacer.className = 'card-spacer';
-                mSpacer.innerHTML = `<td data-dynamic-colspan colspan="${totalCols}"></td>`;
-                completedBody.appendChild(mSpacer);
+            });
+        }
+
+        // Cleanly rebuilds exactly one spacer row between visible sprite rows
+        function rebuildSpacers(tbody) {
+            tbody.querySelectorAll('tr.card-spacer').forEach(el => el.remove());
+
+            const totalCols = (visibleVariants.length || allVariants.length) + 1;
+            const visibleRows = Array.from(tbody.querySelectorAll('tr.main-sprite-row')).filter(r => r.style.display !== 'none');
+
+            visibleRows.forEach((row, idx) => {
+                if (idx < visibleRows.length - 1) {
+                    const spacer = document.createElement('tr');
+                    spacer.className = 'card-spacer';
+                    spacer.innerHTML = `<td data-dynamic-colspan colspan="${totalCols}"></td>`;
+                    row.after(spacer);
+                }
             });
         }
 
@@ -1495,8 +1505,8 @@
         function applyFilter() {
             updateVisibleVariantColumns();
 
-            const uRows = Array.from(document.getElementById('checklist-table-body').querySelectorAll('tr.main-sprite-row'));
-            const mRows = Array.from(document.getElementById('completed-table-body').querySelectorAll('tr.main-sprite-row'));
+            const uRows = Array.from(tableBody.querySelectorAll('tr.main-sprite-row'));
+            const mRows = Array.from(completedBody.querySelectorAll('tr.main-sprite-row'));
 
             allSprites.forEach((_, index) => syncRowSection(index));
 
@@ -1509,20 +1519,16 @@
 
                     if (!checkbox || checkbox.checked) {
                         row.style.display = 'none';
-                        const index = row.getAttribute('data-index');
-                        const uSpacer = document.getElementById(`u-spacer-row-${index}`);
-                        if (uSpacer) uSpacer.style.display = 'none';
                     }
                 });
 
                 mRows.forEach(row => {
                     row.style.display = 'none';
-                    const index = row.getAttribute('data-index');
-                    const mSpacer = document.getElementById(`m-spacer-row-${index}`);
-                    if (mSpacer) mSpacer.style.display = 'none';
                 });
             }
 
+            rebuildSpacers(tableBody);
+            rebuildSpacers(completedBody);
             toggleHeaders();
         }
 
@@ -1739,8 +1745,6 @@
             const sprite = allSprites[rowIndex];
             const uRow = document.getElementById(`unmastered-row-${rowIndex}`);
             const mRow = document.getElementById(`mastered-row-${rowIndex}`);
-            const uSpacer = document.getElementById(`u-spacer-row-${rowIndex}`);
-            const mSpacer = document.getElementById(`m-spacer-row-${rowIndex}`);
 
             if (!sprite || !uRow || !mRow) return;
 
@@ -1777,15 +1781,11 @@
             if (!matchesSeason) {
                 uRow.style.display = 'none';
                 mRow.style.display = 'none';
-                if (uSpacer) uSpacer.style.display = 'none';
-                if (mSpacer) mSpacer.style.display = 'none';
                 return;
             }
 
             uRow.style.display = isComplete ? 'none' : '';
             mRow.style.display = isComplete ? '' : 'none';
-            if (uSpacer) uSpacer.style.display = isComplete ? 'none' : '';
-            if (mSpacer) mSpacer.style.display = isComplete ? '' : '';
         }
 
         function sortSection(tbody) {
@@ -1799,11 +1799,8 @@
             });
             rows.forEach(row => {
                 tbody.appendChild(row);
-                const index = row.getAttribute('data-index');
-                const isCompleted = tbody.id === 'completed-table-body';
-                const spacer = document.getElementById(isCompleted ? `m-spacer-row-${index}` : `u-spacer-row-${index}`);
-                if (spacer) tbody.appendChild(spacer);
             });
+            rebuildSpacers(tbody);
         }
 
         function toggleHeaders() {
